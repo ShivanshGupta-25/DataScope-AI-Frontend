@@ -48,3 +48,30 @@ export interface DatasetDetails extends Dataset {
   profile: DatasetProfile;
   analytics: DatasetAnalytics;
 }
+
+export interface DatasetColumn {
+  name: string;
+  dtype: string;
+}
+
+export type PreviewRow = Record<string, string | number | boolean | null>;
+
+export interface DatasetPreview {
+  dataset_id: string;
+  columns: DatasetColumn[];
+  rows: PreviewRow[];
+  total_rows: number;
+  page: number;
+  page_size: number;
+}
+
+export interface ChartPoint {
+  [key: string]: string | number | null;
+}
+
+export interface DatasetChart {
+  x_column: string;
+  y_column: string;
+  chart_type: "line" | "bar";
+  data: ChartPoint[];
+}

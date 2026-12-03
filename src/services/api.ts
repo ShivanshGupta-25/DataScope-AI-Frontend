@@ -1,4 +1,8 @@
 import axios from "axios";
+import type {
+  DatasetPreview,
+  DatasetChart,
+} from "../types/dataset";
 
 const API_BASE_URL =
   import.meta.env.VITE_API_BASE_URL ??
@@ -38,6 +42,42 @@ export async function uploadDataset(
   const response = await api.post(
     "/datasets",
     formData
+  );
+
+  return response.data;
+}
+
+export async function getDatasetPreview(
+  datasetId: string,
+  page: number = 1,
+  pageSize: number = 10
+): Promise<DatasetPreview> {
+  const response = await api.get(
+    `/datasets/${datasetId}/preview`,
+    {
+      params: {
+        page,
+        page_size: pageSize,
+      },
+    }
+  );
+
+  return response.data;
+}
+
+export async function getDatasetChart(
+  datasetId: string,
+  xColumn: string,
+  yColumn: string
+): Promise<DatasetChart> {
+  const response = await api.get(
+    `/datasets/${datasetId}/chart`,
+    {
+      params: {
+        x_column: xColumn,
+        y_column: yColumn,
+      },
+    }
   );
 
   return response.data;

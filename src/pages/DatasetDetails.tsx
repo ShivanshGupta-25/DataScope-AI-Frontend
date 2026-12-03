@@ -10,6 +10,8 @@ import type {
 } from "../types/dataset";
 
 import MetricCard from "../components/dashboard/MetricCard";
+import DatasetExplorer from
+  "../components/datasets/DatasetExplorer";
 
 import {
   Activity,
@@ -185,6 +187,12 @@ export default function DatasetDetails() {
         </div>
 
       </div>
+
+      {dataset && (
+        <DatasetExplorer
+          datasetId={dataset.id}
+        />
+      )}
 
     </div>
   );
