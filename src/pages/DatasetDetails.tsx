@@ -13,6 +13,8 @@ import MetricCard from "../components/dashboard/MetricCard";
 import DatasetExplorer from
   "../components/datasets/DatasetExplorer";
 
+import DatasetQuality from "../components/datasets/DatasetQuality"
+
 import {
   Activity,
   AlertTriangle,
@@ -189,9 +191,16 @@ export default function DatasetDetails() {
       </div>
 
       {dataset && (
-        <DatasetExplorer
+        <DatasetQuality
           datasetId={dataset.id}
         />
+      )}
+      {dataset && (
+         <div className="mt-6">
+          <DatasetExplorer
+            datasetId={dataset.id}
+          />
+        </div>
       )}
 
     </div>
